@@ -1,0 +1,26 @@
+# tsubasa / yamabiko SOCKS5/HTTP 代理模式配置模板（免管理员权限）
+# 用法：复制为 yamabiko-socks.toml，替换占位符，运行 yamabiko.exe -config yamabiko-socks.toml
+password = "CHANGE_ME_PASSWORD"
+exits    = ["US-NewJersey=YOUR_SERVER_IP:443"]
+active   = "US-NewJersey"
+transport = "auto"
+tcp-sni   = "YOUR_DOMAIN"
+socks-listen = "127.0.0.1:1080"
+control  = "127.0.0.1:9301"
+paths    = 4
+max-rate = "100M"
+hop      = "30m"
+
+[route]
+domestic = "none"
+rules    = ["suffix,baidu.com,direct", "suffix,ctrip.com,direct", "suffix,huawei.com,direct"]
+
+[fec]
+enabled = true
+
+[obfs]
+enabled = true
+prefix   = "tls"
+
+[streams]
+tcp = true
