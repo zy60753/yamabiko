@@ -1,0 +1,12 @@
+tsubasa 节点链接模板（把 CHANGE_ME_PASSWORD / YOUR_SERVER_IP / YOUR_DOMAIN 替换为实际值）：
+
+【主链接 · UDP 443-450 端口段】
+tsubasa://CHANGE_ME_PASSWORD@YOUR_SERVER_IP:443?obfs=tls#US-NewJersey
+
+【备用链接 · TCP/TLS 443（UDP 被限时用）】
+tsubasa://CHANGE_ME_PASSWORD@YOUR_SERVER_IP:443?obfs=tls&transport=tcp&sni=YOUR_DOMAIN#US-NewJersey-TCP
+
+说明：
+- 链接不支持 transport=auto；自动切换只在 yamabiko.toml 的 transport = "auto" 中生效。
+- 链接包含密码，请勿外传。
+- 面板导入：yamabiko_gui.exe → 设置(Settings) → 服务器(Servers) → 粘贴链接。
