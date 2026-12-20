@@ -1,0 +1,30 @@
+# tsubasa / yamabiko 整机 TUN 模式配置模板（2026-12-20 优化版）
+# 用法：复制为 yamabiko.toml，替换占位符后，与 yamabiko.exe、wintun.dll、yamabiko_gui.exe 放在同一目录。
+#   CHANGE_ME_PASSWORD -> 与服务端 /etc/tsubasa/tun.env 中一致的随机长密码
+#   YOUR_SERVER_IP     -> 服务器 IP
+#   YOUR_DOMAIN        -> 已解析到该服务器的域名（用于 TCP/TLS 443 回退的证书校验）
+password = "CHANGE_ME_PASSWORD"
+exits    = ["US-NewJersey=YOUR_SERVER_IP:443"]
+active   = "US-NewJersey"
+transport = "auto"          # UDP 优先；UDP 8 秒不通时自动切 TCP/TLS 443（需服务端同时监听 TCP 443）
+tcp-sni   = "YOUR_DOMAIN"
+tun-addr = "10.9.0.2/24"
+tun      = "yamabiko0"
+control  = "127.0.0.1:9301"
+paths    = 4                # 多路径：服务端 UDP 端口段 443-450，客户端自动探测丢包最小的路径
+max-rate = "100M"           # 本机宽带上行（Mbit/s），只影响上传流控
+hop      = "30m"            # 每 30 分钟换新会话（新源端口 + 新握手），不断连接
+
+[route]
+domestic = "cn"             # 国内网段直连
+rules    = ["suffix,baidu.com,direct", "suffix,ctrip.com,direct", "suffix,huawei.com,direct"]
+
+[fec]
+enabled = true              # 前向纠错，抗丢包
+
+[obfs]
+enabled = true
+prefix   = "tls"            # 数据报以 TLS 记录头开头（服务端 obfs-prefix = "tls"）
+
+[streams]
+tcp = true                  # TCP 在两端终止，避免双层 TCP 重传
